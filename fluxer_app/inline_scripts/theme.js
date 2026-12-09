@@ -4,7 +4,7 @@
 		if (document.hasFocus()) {
 			root.classList.add('window-focused');
 		}
-		const theme = localStorage.getItem('theme');
+		const theme = localStorage.getItem('theme') || 'light';
 		if (theme) {
 			root.classList.add(`theme-${theme}`);
 		}

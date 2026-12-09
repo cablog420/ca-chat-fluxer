@@ -18,9 +18,11 @@ interface AccountThemeSnapshot {
 
 const VALID_THEMES = new Set<string>(Object.values(ThemeTypes));
 
+// Light is the default for a visitor with no stored preference. The server-side default is dark for every new
+// account, so syncing starts off: otherwise that server value would override the light default after sign-in.
 const DEFAULT_ACCOUNT_THEME: AccountThemeSnapshot = Object.freeze({
-	syncAcrossDevices: true,
-	localTheme: ThemeTypes.DARK,
+	syncAcrossDevices: false,
+	localTheme: ThemeTypes.LIGHT,
 	serverTheme: ThemeTypes.DARK,
 });
 
